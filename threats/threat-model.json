@@ -1,0 +1,27 @@
+
+{
+  "system": "User Management REST API",
+  "version": "1.0",
+  "threats": [
+    {"id":"T01","stride":"Spoofing","description":"Викрадення облікових даних користувача","dread":[9,7,7,8,6],"average":7.4,"risk":"Medium","mitigations":["MFA","Захищене зберігання паролів","HTTPS"]},
+    {"id":"T02","stride":"Tampering","description":"Модифікація HTTP-запитів","dread":[7,8,7,7,7],"average":7.2,"risk":"Medium","mitigations":["HTTPS/TLS","Перевірка вхідних даних","Серверна авторизація"]},
+    {"id":"T03","stride":"Denial of Service","description":"Перевантаження API-запитами","dread":[8,9,8,9,8],"average":8.4,"risk":"High","mitigations":["Rate limiting","Обмеження квот","Моніторинг доступності","WAF"]},
+    {"id":"T04","stride":"Information Disclosure","description":"Розкриття облікових даних","dread":[10,7,6,8,6],"average":7.4,"risk":"Medium","mitigations":["Шифрування даних","Маскування конфіденційної інформації","Контроль доступу"]},
+    {"id":"T05","stride":"Spoofing","description":"Використання викраденого або повторно застосованого токена","dread":[9,8,8,8,7],"average":8.0,"risk":"High","mitigations":["Короткострокові токени","Ротація та відкликання токенів","Захищене зберігання токенів"]},
+    {"id":"T06","stride":"Tampering","description":"Несанкціонована зміна профілю користувача","dread":[7,7,7,6,6],"average":6.6,"risk":"Medium","mitigations":["Перевірка прав доступу","Валідація запитів","Журналювання змін"]},
+    {"id":"T07","stride":"Information Disclosure","description":"Несанкціонований доступ до персональних даних","dread":[8,7,6,8,6],"average":7.0,"risk":"Medium","mitigations":["RBAC","Мінімальні привілеї","Перевірка доступу до записів"]},
+    {"id":"T08","stride":"Elevation of Privilege","description":"Підвищення привілеїв користувача до адміністратора","dread":[10,6,7,9,7],"average":7.8,"risk":"High","mitigations":["RBAC","MFA для адміністраторів","Окрема перевірка адміністративних операцій"]},
+    {"id":"T09","stride":"Repudiation","description":"Заперечення факту виконання адміністративної операції","dread":[5,5,4,5,5],"average":4.8,"risk":"Low","mitigations":["Журналювання дій","Фіксація користувача та часу операції"]},
+    {"id":"T10","stride":"Spoofing","description":"Підроблення токена відновлення пароля","dread":[8,7,7,7,6],"average":7.0,"risk":"Medium","mitigations":["Криптографічно стійкі токени","Обмежений термін дії","Одноразове використання"]},
+    {"id":"T11","stride":"Tampering","description":"Підміна посилання або параметрів відновлення пароля","dread":[7,7,6,7,6],"average":6.6,"risk":"Medium","mitigations":["HTTPS/TLS","Перевірка токена","Одноразові посилання"]},
+    {"id":"T12","stride":"Information Disclosure","description":"Викрадення персональних даних із бази даних","dread":[10,6,6,10,7],"average":7.8,"risk":"High","mitigations":["Шифрування даних","Обмеження доступу до БД","Резервне копіювання"]},
+    {"id":"T13","stride":"Tampering","description":"Несанкціонована зміна записів бази даних","dread":[9,6,6,8,7],"average":7.2,"risk":"Medium","mitigations":["Параметризовані SQL-запити","Валідація даних","Обмеження прав БД"]},
+    {"id":"T14","stride":"Information Disclosure","description":"Витік токена сесії","dread":[9,7,7,8,7],"average":7.6,"risk":"High","mitigations":["HTTPS","Безпечне зберігання токенів","Ротація токенів"]},
+    {"id":"T15","stride":"Tampering","description":"Підроблення або видалення журналів аудиту","dread":[7,6,6,7,6],"average":6.4,"risk":"Medium","mitigations":["Централізоване журналювання","Контроль доступу до логів","Захист журналів від змін"]},
+    {"id":"T16","stride":"Repudiation","description":"Відсутність достовірних доказів виконання операцій","dread":[5,5,4,6,5],"average":5.0,"risk":"Low","mitigations":["Журналювання критичних подій","Синхронізація часу"]},
+    {"id":"T17","stride":"Spoofing","description":"Підміна зовнішнього сервісу електронної пошти","dread":[6,6,5,7,6],"average":6.0,"risk":"Medium","mitigations":["TLS","Захист API-ключів","Перевірка результатів доставки"]},
+    {"id":"T18","stride":"Tampering","description":"Несанкціонована зміна пароля через механізм відновлення","dread":[9,7,7,8,7],"average":7.6,"risk":"High","mitigations":["Одноразові токени відновлення","Обмежений термін дії","Rate limiting"]},
+    {"id":"T19","stride":"Tampering","description":"Несанкціонована зміна ролі користувача","dread":[9,6,7,9,7],"average":7.6,"risk":"High","mitigations":["RBAC","Перевірка прав адміністратора","Аудит зміни ролей"]},
+    {"id":"T20","stride":"Repudiation","description":"Неповне журналювання критичних операцій","dread":[6,5,5,7,5],"average":5.6,"risk":"Low","mitigations":["Централізовані журнали","Контроль повноти логування"]}
+  ]
+}
