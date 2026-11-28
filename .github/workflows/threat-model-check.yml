@@ -1,1 +1,48 @@
+name: Threat Model Security Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  threat-model-validation:
+    name: Validate Threat Model
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate threat model and security contract
+        run: |
+          python threats/validate_threats.py 2>&1 | tee threats/threat-check.log
+
+      - name: Upload validation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: threat-model-validation-log
+          path: threats/threat-check.log
+          if-no-files-found: ignore
+
+      - name: Create GitHub Issue if validation fails
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Threat Model Security Gate failed" \
+            --body "Automated threat model validation failed. Check the failed GitHub Actions run and its validation log. Correct the threat model or security contract and submit the changes again."
 
